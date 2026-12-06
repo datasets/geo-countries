@@ -3,7 +3,7 @@ clean:
 	find . -maxdepth 1 -name "*.zip" -exec rm -f {} +
 
 download:
-	if [ ! -f ne_10m_admin_0_countries.zip ]; then curl -L -o ne_10m_admin_0_countries.zip https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip; fi
+	if [ ! -f ne_10m_admin_0_countries.zip ]; then curl -fL -o ne_10m_admin_0_countries.zip https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip; fi
 
 data: download
 	# Natural Earth uses -99 for France and Norway; fill them from its *_EH fields (FRA/FR, NOR/NO).

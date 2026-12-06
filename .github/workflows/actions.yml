@@ -40,6 +40,11 @@ jobs:
       run: |
         make clean          
 
+    # Fail closed: a failure here turns the run red and nothing is committed.
+    - name: Validate data
+      run: |
+        python3 scripts/validate.py --baseline-ref HEAD
+
     - name: Push and Commit      
       env:
         CI_COMMIT_NAME: "Automated commit"
