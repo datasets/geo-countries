@@ -1,8 +1,8 @@
 <a className="gh-badge" href="https://datahub.io/core/geo-countries"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-# Country Polygons as GeoJSON
+# Country Borders as GeoJSON
 
-GeoJSON polygons for the world's countries and for some territories, disputed areas and special areas, taken from Natural Earth. Each polygon carries the country name and its ISO 3166-1 alpha-2 and alpha-3 codes.
+Outlines of 258 countries and areas, from France to Bir Tawil, a patch of desert that no country claims. The polygons come from Natural Earth. Each polygon carries the country name and its ISO 3166-1 alpha-2 and alpha-3 codes.
 
 Column definitions and types are in `datapackage.json`.
 

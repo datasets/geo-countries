@@ -1,8 +1,8 @@
 {
   "name": "geo-countries",
-  "title": "Country Polygons as GeoJSON",
+  "title": "Country Borders as GeoJSON",
   "version": "0.2.0",
-  "description": "GeoJSON polygons for the world's countries and for some territories, disputed areas and special areas, from Natural Earth.",
+  "description": "Outlines of 258 countries and areas, from France to Bir Tawil, a patch of desert that no country claims. One GeoJSON file with each country's borders, name and ISO codes, from Natural Earth.",
   "repository": {
     "type": "git",
     "url": "git://github.com/datasets/geo-countries.git"
