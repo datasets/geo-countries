@@ -12,6 +12,11 @@
       "name": "Natural Earth",
       "path": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
       "title": "Natural Earth, 10m Admin-0 Countries"
+    },
+    {
+      "name": "Natural Earth",
+      "path": "https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip",
+      "title": "Natural Earth, 110m Admin-0 Countries"
     }
   ],
   "keywords": [
@@ -31,6 +36,42 @@
       "name": "countries",
       "path": "data/countries.geojson",
       "description": "GeoJSON FeatureCollection of country (and territory) polygons. Features without an assigned ISO code carry the placeholder value \"-99\" for both ISO fields.",
+      "format": "geojson",
+      "mediatype": "application/json",
+      "schema": {
+        "fields": [
+          {
+            "name": "name",
+            "description": "Common name of the country or territory",
+            "type": "string"
+          },
+          {
+            "name": "ISO3166-1-Alpha-2",
+            "description": "2-letter ISO 3166-1 country code. Set to \"-99\" for features that have no assigned ISO code (e.g. disputed or unrecognised territories).",
+            "type": "string"
+          },
+          {
+            "name": "ISO3166-1-Alpha-3",
+            "description": "3-letter ISO 3166-1 country code. Set to \"-99\" for features that have no assigned ISO code (e.g. disputed or unrecognised territories).",
+            "type": "string"
+          }
+        ]
+      },
+      "foreignKeys": [
+        {
+          "fields": "ISO3166-1-Alpha-3",
+          "reference": {
+            "datapackage": "https://github.com/datasets/country-codes/",
+            "resource": "country-codes",
+            "fields": "ISO3166-1-Alpha-3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "countries-110m",
+      "path": "data/countries-110m.geojson",
+      "description": "Low-resolution (1:110m) version for web maps, about 260 KB: 177 countries with the same fields and codes. Very small countries and territories (for example Andorra, Singapore and most island states) are not included at this scale.",
       "format": "geojson",
       "mediatype": "application/json",
       "schema": {

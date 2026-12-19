@@ -18,6 +18,8 @@ Column definitions and types are in `datapackage.json`.
 
 More information about each country is in the [country-codes][country-codes] data package. Join it on `ISO3166-1-Alpha-3`.
 
+`data/countries-110m.geojson` is a low-resolution version (Natural Earth 1:110m, about 260 KB against 14 MB) for web maps and quick plots. It has the same three properties and the same France and Norway fix, but only 177 countries: very small countries and territories, such as Andorra, Singapore and most island states, are left out at this scale.
+
 ### Known limitations
 
 * Natural Earth writes `-99` where it has no ISO code in its main code fields. Two real countries are affected, France and Norway. The build fills them from Natural Earth's own `ISO_A3_EH` and `ISO_A2_EH` fields (`FRA` and `FR`, `NOR` and `NO`).
@@ -29,7 +31,7 @@ More information about each country is in the [country-codes][country-codes] dat
 
 ## Data sources
 
-* [Natural Earth][naturalearth], 10m Admin-0 Countries ([download page][ne-admin0]): the polygons, the country name (its `admin` field) and the ISO codes (its `iso_a3`, `iso_a2`, `iso_a3_eh` and `iso_a2_eh` fields). Licence: public domain under its [terms of use][ne-terms].
+* [Natural Earth][naturalearth], 10m and 110m Admin-0 Countries ([download page][ne-admin0]): the polygons, the country name (its `admin` field) and the ISO codes (its `iso_a3`, `iso_a2`, `iso_a3_eh` and `iso_a2_eh` fields). Licence: public domain under its [terms of use][ne-terms].
 
 Changes made to the source data: the 10m Admin-0 Countries file is converted to GeoJSON. Only the country name and the ISO 3166-1 alpha-2 and alpha-3 code fields are kept. For France and Norway, where Natural Earth has `-99` in its main code fields, the codes are taken from its `ISO_A2_EH` and `ISO_A3_EH` fields. Invalid geometries are repaired and coordinates are rounded to 6 decimal places.
 
