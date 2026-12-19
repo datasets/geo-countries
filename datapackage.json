@@ -119,5 +119,44 @@
         }
       }
     }
-  }
+  },
+  "views": [
+    {
+      "name": "world-map",
+      "title": "A 260 KB file draws 177 countries; the full 14 MB file has 258 countries and areas",
+      "description": "Country borders from the low-resolution file (Natural Earth 1:110m), drawn straight from the GeoJSON. Micro-states and most island states appear only in the full file.",
+      "resources": [
+        "countries-110m"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "data": {
+          "url": "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson",
+          "format": {
+            "type": "json",
+            "property": "features"
+          }
+        },
+        "projection": {
+          "type": "equalEarth"
+        },
+        "mark": {
+          "type": "geoshape",
+          "fill": "#0f766e",
+          "stroke": "white",
+          "strokeWidth": 0.4
+        },
+        "encoding": {
+          "tooltip": [
+            {
+              "field": "properties.name",
+              "title": "Country"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
