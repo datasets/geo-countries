@@ -125,9 +125,6 @@
       "name": "world-map",
       "title": "A 260 KB file draws 177 countries; the full 14 MB file has 258 countries and areas",
       "description": "Country borders from the low-resolution file (Natural Earth 1:110m), drawn straight from the GeoJSON. Micro-states and most island states appear only in the full file.",
-      "resources": [
-        "countries-110m"
-      ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
