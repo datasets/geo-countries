@@ -122,37 +122,66 @@
   },
   "views": [
     {
-      "name": "world-map",
-      "title": "A 260 KB file draws 177 countries; the full 14 MB file has 258 countries and areas",
-      "description": "Country borders from the low-resolution file (Natural Earth 1:110m), drawn straight from the GeoJSON. Micro-states and most island states appear only in the full file.",
+      "name": "file-sizes",
+      "title": "A 260 KB file covers 177 countries; the full 14 MB file covers 258 countries and areas",
+      "description": "Countries and areas in each GeoJSON file (Natural Earth 1:110m and 1:10m) and file size. Micro-states and most island states appear only in the full file.",
+      "resources": [
+        "countries-110m"
+      ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 300,
+        "height": 150,
         "data": {
-          "url": "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson",
-          "format": {
-            "type": "json",
-            "property": "features"
-          }
-        },
-        "projection": {
-          "type": "equalEarth"
-        },
-        "mark": {
-          "type": "geoshape",
-          "fill": "#0f766e",
-          "stroke": "white",
-          "strokeWidth": 0.4
-        },
-        "encoding": {
-          "tooltip": [
+          "values": [
             {
-              "field": "properties.name",
-              "title": "Country"
+              "file": "countries-110m.geojson (260 KB)",
+              "n": 177
+            },
+            {
+              "file": "countries.geojson (14 MB)",
+              "n": 258
             }
           ]
-        }
+        },
+        "encoding": {
+          "y": {
+            "field": "file",
+            "type": "nominal",
+            "sort": null,
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Countries and areas in the file"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#0f766e"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "text": {
+                "field": "n",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
       }
     }
   ]
