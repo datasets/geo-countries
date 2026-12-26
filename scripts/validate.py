@@ -62,11 +62,6 @@ NO_CODE = {
 }
 
 
-# Known values that do not fit the patterns. Natural Earth gives Taiwan the
-# ISO 3166-2 code CN-TW in ISO_A2 (ISO 3166-1 has TW).
-KNOWN = {("Taiwan", A2): "CN-TW"}
-
-
 def load(text):
     doc = json.loads(text)
     if doc.get("type") != "FeatureCollection" or not isinstance(doc.get("features"), list):
@@ -133,9 +128,7 @@ def check(root, ref):
             if name not in NO_CODE:
                 errors.append(f"{where}: ISO codes are -99 (use ISO_A2_EH / ISO_A3_EH?)")
         else:
-            if (name, A2) in KNOWN and KNOWN[(name, A2)] == a2:
-                pass
-            elif not (isinstance(a2, str) and re.fullmatch(r"[A-Z]{2}", a2)):
+            if not (isinstance(a2, str) and re.fullmatch(r"[A-Z]{2}", a2)):
                 errors.append(f"{where}: {A2}={a2!r} is not 2 capital letters")
             if not (isinstance(a3, str) and re.fullmatch(r"[A-Z]{3}", a3)):
                 errors.append(f"{where}: {A3}={a3!r} is not 3 capital letters")

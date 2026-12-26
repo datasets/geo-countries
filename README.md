@@ -34,7 +34,7 @@ More information about each country is in the [country-codes][country-codes] dat
 
 * [Natural Earth][naturalearth], 10m and 110m Admin-0 Countries ([download page][ne-admin0]): the polygons, the country name (its `admin` field) and the ISO codes (its `iso_a3`, `iso_a2`, `iso_a3_eh` and `iso_a2_eh` fields). Licence: public domain under its [terms of use][ne-terms].
 
-Changes made to the source data: the 10m Admin-0 Countries file is converted to GeoJSON. Only the country name and the ISO 3166-1 alpha-2 and alpha-3 code fields are kept. For France and Norway, where Natural Earth has `-99` in its main code fields, the codes are taken from its `ISO_A2_EH` and `ISO_A3_EH` fields. Invalid geometries are repaired and coordinates are rounded to 6 decimal places.
+Changes made to the source data: the 10m Admin-0 Countries file is converted to GeoJSON. Only the country name and the ISO 3166-1 alpha-2 and alpha-3 code fields are kept. For France and Norway, where Natural Earth has `-99` in its main code fields, the codes are taken from its `ISO_A2_EH` and `ISO_A3_EH` fields. Taiwan's 2-letter code is changed from `CN-TW` to `TW`. Invalid geometries are repaired, stray lines left by the repair are dropped, and coordinates are rounded to 6 decimal places.
 
 Not endorsed by, or affiliated with, Natural Earth.
 
@@ -47,7 +47,7 @@ Not endorsed by, or affiliated with, Natural Earth.
 
 ## Preparation
 
-The build needs `make`, `curl` and [GDAL][gdal] (for `ogr2ogr`). To check that GDAL is installed:
+The build needs `make`, `curl`, Python 3 and [GDAL][gdal] (for `ogr2ogr`). To check that GDAL is installed:
 
 ```bash
 ogr2ogr --version
