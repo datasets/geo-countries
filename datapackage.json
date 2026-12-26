@@ -119,5 +119,123 @@
         }
       }
     }
-  }
+  },
+  "views": [
+    {
+      "name": "map",
+      "title": "Kosovo, Somaliland and Northern Cyprus have borders on this map but no ISO country code",
+      "description": "The small-scale file, 177 countries and areas. Natural Earth draws borders by who is in control on the ground. The three places in black have no ISO 3166 code; the full file has 20 such areas.",
+      "resources": [
+        "countries-110m"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 470,
+        "projection": {
+          "type": "naturalEarth1"
+        },
+        "layer": [
+          {
+            "data": {
+              "url": "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "mark": {
+              "type": "geoshape",
+              "fill": "#c9ced6",
+              "stroke": "#ffffff",
+              "strokeWidth": 0.6
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "properties.name",
+                  "type": "nominal",
+                  "title": "Country or area"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "url": "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "transform": [
+              {
+                "filter": "datum.properties['ISO3166-1-Alpha-3'] === '-99'"
+              }
+            ],
+            "mark": {
+              "type": "geoshape",
+              "fill": "#111827",
+              "stroke": "#111827",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "properties.name",
+                  "type": "nominal",
+                  "title": "Country or area"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "url": "https://raw.githubusercontent.com/datasets/geo-countries/main/data/countries-110m.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "transform": [
+              {
+                "filter": "datum.properties['ISO3166-1-Alpha-3'] === '-99'"
+              },
+              {
+                "calculate": "{'Kosovo':20.9,'Northern Cyprus':33.4,'Somaliland':46.3}[datum.properties.name]",
+                "as": "lon"
+              },
+              {
+                "calculate": "{'Kosovo':42.6,'Northern Cyprus':35.3,'Somaliland':9.5}[datum.properties.name]",
+                "as": "lat"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 12,
+              "dy": 0,
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "longitude": {
+                "field": "lon",
+                "type": "quantitative"
+              },
+              "latitude": {
+                "field": "lat",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "properties.name",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

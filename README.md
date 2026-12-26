@@ -23,6 +23,7 @@ More information about each country is in the [country-codes][country-codes] dat
 ### Known limitations
 
 * Natural Earth writes `-99` where it has no ISO code in its main code fields. Two real countries are affected, France and Norway. The build fills them from Natural Earth's own `ISO_A3_EH` and `ISO_A2_EH` fields (`FRA` and `FR`, `NOR` and `NO`).
+* Natural Earth gives Taiwan's 2-letter code as `CN-TW`. The build writes the ISO code, `TW`.
 * Some features still have `-99` in both code fields. They are disputed or special areas that have no ISO 3166-1 code, for example Kosovo, Northern Cyprus, Somaliland, Siachen Glacier, Spratly Islands and Clipperton Island.
 * A join on `ISO3166-1-Alpha-3` will not match those features. `-99` is also not a unique key: it appears on every one of them.
 * Natural Earth draws country boundaries according to their de facto status (see its [disputed boundaries policy][ne-disputed]). They are not necessarily the borders that any one government claims.
