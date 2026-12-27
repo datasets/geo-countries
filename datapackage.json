@@ -71,7 +71,7 @@
     {
       "name": "countries-110m",
       "path": "data/countries-110m.geojson",
-      "description": "Low-resolution (1:110m) version for web maps, about 260 KB: 177 countries with the same fields and codes. Very small countries and territories (for example Andorra, Singapore and most island states) are not included at this scale.",
+      "description": "Low-resolution (1:110m) version for web maps, about 300 KB: 177 countries with the same fields and codes. Very small countries and territories (for example Andorra, Singapore and most small island states) are not included at this scale.",
       "format": "geojson",
       "mediatype": "application/json",
       "schema": {

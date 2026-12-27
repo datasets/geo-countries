@@ -18,7 +18,7 @@ Column definitions and types are in `datapackage.json`.
 
 More information about each country is in the [country-codes][country-codes] data package. Join it on `ISO3166-1-Alpha-3`.
 
-`data/countries-110m.geojson` is a low-resolution version (Natural Earth 1:110m, about 260 KB against 14 MB) for web maps and quick plots. It has the same three properties and the same France and Norway fix, but only 177 countries: very small countries and territories, such as Andorra, Singapore and most island states, are left out at this scale.
+`data/countries-110m.geojson` is a low-resolution version (Natural Earth 1:110m, about 300 KB against 14 MB) for web maps and quick plots. It has the same three properties and the same France and Norway fix, but only 177 countries: very small countries and territories, such as Andorra, Singapore and most small island states, are left out at this scale.
 
 ### Known limitations
 
